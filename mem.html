@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MEMGAME</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <style>
+        html {
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            text-rendering: optimizeLegibility;
+            font-smoothing: always;
+            /* Mantém a nitidez da imagem ao redimensionar */
+            image-rendering: auto;        /* padrão */
+            image-rendering: crisp-edges; /* Imagens rasterizadas (ex: PNG, GIF) */
+            image-rendering: pixelated;   /* Para manter bordas nítidas em imagens pixel art */
+
+            /* Impede que o navegador faça suavização ou borragem */
+            -webkit-backface-visibility: hidden;  /* Chrome, Safari */
+            -moz-osx-font-smoothing: grayscale;   /* Firefox */
+            
+            /* Ajustes para evitar que a imagem perca qualidade ao ser redimensionada */
+            object-fit: cover;       /* Preenche o contêiner sem distorcer a imagem */
+
+            /* Controle de resolução */
+            image-resolution: from-image; /* Usa a resolução original da imagem */
+            resolution: 2dppx;            /* Define resolução para imagens de alta densidade de pixels */
+
+            /* Controle de opacidade e filtros */
+            opacity: 1;                  /* Opacidade total */
+            filter: none;                /* Nenhum filtro que possa alterar a nitidez */
+
+            /* Efeitos para suavização de bordas */
+            -webkit-filter: contrast(1);  /* Contraste */
+            -webkit-filter: brightness(1);/* Brilho */
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #0d0221;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-image: url('pixel-sky.gif'); /* Fundo animado com céu pixelado */
+            background-size: cover;
+            background-position: center;
+            font-family: 'Press Start 2P', cursive; /* Nova fonte retrô */
+            
+        }
+
+        .container {
+            margin-top: 0%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 30px;
+            background: url(https://i.ibb.co/4J6g3PB/Lake-The-Beach-Night-Official-from-i-OS-14-2-iphone-15-pro.jpg);
+            background-size: cover;
+            margin-top: -4%;
+
+        }
+
+        h1 {
+            font-size: 38px;
+            color: #ff7700;
+            text-shadow: 1px 1px #ff77aa;
+            margin-bottom: 34px;
+            animation: glow 1.5s infinite alternate;
+        }
+
+        @keyframes glow {
+            0% { text-shadow: 2px 2px #ff2200; }
+            100% { text-shadow: 4px 4px #00aaff; }
+        }
+
+        table {
+            border-collapse: separate;
+            border-spacing: -1px; /* Mais espaçamento entre as células */
+        }
+
+        td {
+            background-color: #29036a;
+            border: 2px ridge #ffccff;
+            box-shadow: 0 0 3px #aaaabb;
+            border-radius: 10px;
+            width: 70px;
+            height: 70px;
+            max-width: 70px;     /* Limita a largura máxima */
+            max-height: 70px;    /* Limita a altura máxima */
+            text-align: center;  /* Centraliza o texto horizontalmente */
+            line-height: 70px;   /* Garante que o texto fique centralizado verticalmente */
+            overflow: hidden;    /* Corta o conteúdo que ultrapassa o tamanho */
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease;
+            font-size: 40px;     /* Mantém o tamanho grande da fonte */
+            color: #44AAAA;
+            display: inline-block;
+             user-select: none; /* Impede a seleção do texto */
+            -webkit-user-select: none; /* Para navegadores baseados em WebKit, como Safari */
+            -moz-user-select: none; /* Para Firefox */
+        }
+
+        td:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 10px #ffffff, 0 0 20px #ff3366;
+        }
+
+        td:before {
+            content: '';
+            position: absolute;
+            background: radial-gradient(circle, transparent 60%, rgba(255, 204, 0, 0.5) 60%);
+            transform: rotate(45deg);
+            transition: transform 0.5s;
+        }
+
+        td:hover:before {
+            transform: rotate(360deg);
+        }
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .footer-decoration {
+            margin-top: 30px;
+            display: flex;
+            gap: 15px;
+        }
+
+        .footer-decoration div {
+            width: 50px;
+            height: 50px;
+            background: #ff3366;
+            border-radius: 50%;
+            box-shadow: 0 0 15px #ff77aa;
+            transition: transform 0.3s ease;
+        }
+
+        .footer-decoration div:hover {
+            transform: scale(1.2);
+            box-shadow: 0 0 30px #ffcc00;
+        }
+
+        .memtxt {
+            text-align: center;  /* Centraliza o texto horizontalmente */
+            vertical-align: top;
+            position: relative; 
+            top: -6px;
+        }
+        td.active {
+              transform: rotateY(180deg); /* Gira horizontalmente no eixo Y */
+              transition: transform 0.6s ease-in-out;
+              transform-style: preserve-3d; /* Preserva o efeito 3D */
+            }
+        @import url('https://fonts.googleapis.com/css2?family=Silkscreen&display=swap');
+
+        @media only screen and (max-width: 1000px) {
+            td {
+                width: 15vw;
+                height: 15vw;
+                background-color: #29036a; /* Fundo de célula com tons escuros */
+                overflow: hidden;
+                transition: transform 0.3s ease-in-out, box-shadow 0.3s ease;
+                font-size: calc(1em + 1vw + 0.3rem);
+                max-width: 15vw;     /* Limita a largura máxima */
+                max-height: 15vw;    /* Limita a altura máxima */
+                display: inline-table;
+                align-items: center;
+                justify-content: center;
+                margin-bottom: -10px;
+                vertical-align: middle;
+                transition: transform 0.6s ease-in-out;
+                transform-style: preserve-3d; /* Preserva o efeito 3D */
+            }
+            table {
+                border-collapse: separate;
+                border-spacing: 9px; /* Mais espaçamento entre as células */
+                justify-content: center; /* Centers items horizontally */
+                    
+                    
+                    width: 100%; /* Full width of the parent container */
+                    text-align: center; /* Center text within block elements */
+            }
+            .container {
+                margin-top: 0%;
+                display: inline-block;
+                flex-direction: column; 
+                align-items: center;
+                width: 150%;
+                /*background: url(https://i.ibb.co/4J6g3PB/Lake-The-Beach-Night-Official-from-i-OS-14-2-iphone-15-pro.jpg);*/
+                background-size: cover;
+                margin-top: -3%;
+                size: 100%;
+                position: fixed;
+                width: 100%;
+                height: 100%;
+                top: 0;
+                z-index: 10;
+                justify-content: center; /* Centers items horizontally */
+                align-items: center; /* Centers items vertically */
+                height: 100vh; /* Full height of the viewport */
+                width: 100%; /* Full width of the parent container */
+                text-align: center; /* Center text within block elements */
+            }
+            body {
+                width: 100vw;
+                overflow: auto;
+                position: inherit;
+            }
+            .memtxt {
+                display: inline-block;
+                align-items: center;
+                justify-content: center;
+                vertical-align: middle;
+                align-content: center;
+                align-tracks: center;
+                overflow: hidden;
+            }
+            h1 {
+                font-size: 8vw;
+                color: #ff7700;
+                text-shadow: 1px 1px #ff77aa;
+                margin-bottom: 55px;
+                animation: glow 1.5s infinite alternate;
+            }
+            td.active {
+              transform: rotateY(180deg); /* Gira horizontalmente no eixo Y */
+              transition: transform 0.6s ease-in-out;
+              transform-style: preserve-3d; /* Preserva o efeito 3D */
+            }
+        }
+        
+    </style>
+    <script src='lib/fengari-web.js' type="text/javascript" async></script>
+    <script type="application/lua" src="lib/memoria.lua"></script>
+</head>
+<body>
+    <audio id="bitmusic" loop>
+       <source src="media/nds.mp3" type="audio/mp3">
+    </audio>
+    <div class="container" onmousemove="playbit()"><br>
+        <h1>memorygame</h1>
+        <table>
+            <tr>
+                <td id="11"><span class="memtxt">❖</span></td>
+                <td id="12"><span class="memtxt">❖</span></td>
+                <td id="13"><span class="memtxt">❖</span></td>
+                <td id="14"><span class="memtxt">❖</span></td>
+                <td id="15"><span class="memtxt">❖</span></td>
+            </tr>
+            <tr>
+                <td id="21"><span class="memtxt">❖</span></td>
+                <td id="22"><span class="memtxt">❖</span></td>
+                <td id="23"><span class="memtxt">❖</span></td>
+                <td id="24"><span class="memtxt">❖</span></td>
+                <td id="25"><span class="memtxt">❖</span></td>
+            </tr>
+            <tr>
+                <td id="31"><span class="memtxt">❖</span></td>
+                <td id="32"><span class="memtxt">❖</span></td>
+                <td id="33"><span class="memtxt">❖</span></td>
+                <td id="34"><span class="memtxt">❖</span></td>
+                <td id="35"><span class="memtxt">❖</span></td>
+            </tr>
+            <tr>
+                <td id="41"><span class="memtxt">❖</span></td>
+                <td id="42"><span class="memtxt">❖</span></td>
+                <td id="43"><span class="memtxt">❖</span></td>
+                <td id="44"><span class="memtxt">❖</span></td>
+                <td id="45"><span class="memtxt">❖</span></td>
+            </tr>
+            <tr>
+                <td id="51"><span class="memtxt">❖</span></td>
+                <td id="52"><span class="memtxt">❖</span></td>
+                <td id="53"><span class="memtxt">❖</span></td>
+                <td id="54"><span class="memtxt">❖</span></td>
+                <td id="55"><span class="memtxt">❖</span></td>
+            </tr>
+            <tr>
+                <td id="61"><span class="memtxt">❖</span></td>
+                <td id="62"><span class="memtxt">❖</span></td>
+                <td id="63"><span class="memtxt">❖</span></td>
+                <td id="64"><span class="memtxt">❖</span></td>
+                <td id="65"><span class="memtxt">❖</span></td>
+            </tr>
+        </table>
+    </div>
+</body>
+</html>
